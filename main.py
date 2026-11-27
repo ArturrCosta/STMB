@@ -1,5 +1,7 @@
 import logging
+import os
 import sys
+from pathlib import Path
 
 import pygame
 
@@ -25,6 +27,9 @@ def window_to_game(position):
 
 
 def main():
+    # Mapa, músicas, data/ e logs/ são procurados a partir da pasta do projeto.
+    # Assim o jogo abre mesmo quando é iniciado de outra pasta (ex.: "python STMB/main.py" ou pela IDE).
+    os.chdir(Path(__file__).resolve().parent)
     configure_logging()
     logging.info("Iniciando Song to My Bills.")
     pygame.init()

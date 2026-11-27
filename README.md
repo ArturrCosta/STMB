@@ -1,18 +1,48 @@
 # Song to My Bills
 
-Jogo 2D desenvolvido em **Python e Pygame** para o trabalho final da disciplina de Desenvolvimento de Software.
+Jogo 2D desenvolvido em **Python e Pygame** para o trabalho final da disciplina de Desenvolvimento de Software (IFRS – Campus Farroupilha).
 
-O jogador explora uma cidade, participa de minigames musicais para ganhar dinheiro e precisa administrar uma dívida enquanto tenta cumprir seus objetivos.
+O jogador explora uma cidade, toca em palcos num minigame de ritmo para ganhar dinheiro e precisa pagar a cobrança diária de um agiota. Quem não paga é caçado.
+
+- **Autor:** Artur da Costa
+- **Relatório técnico:** [`docs/relatorio_tecnico.md`](docs/relatorio_tecnico.md) (também em [PDF](docs/relatorio_tecnico.pdf))
+- **Vídeo demonstrativo:** _link a adicionar_
+
+# Manual de execução
 
 ## Requisitos
 
-- Windows e PowerShell;
-- Python **3.13 (64 bits)**;
+- Python **3.10 a 3.13, 64 bits** (recomendado: 3.13). O pygame 2.6.1 não tem instalador pronto para o Python 3.14; nessa versão o `pip` tenta compilar o pygame e a instalação falha;
+- Windows (PowerShell), Linux ou macOS;
 - Git, caso o projeto seja baixado pelo GitHub.
 
-As dependências do Python estão listadas em `requirements.txt`.
+As dependências do Python estão listadas em `requirements.txt` (`pygame` e `pytmx`).
 
-## Como executar pela primeira vez
+## Resumo rápido
+
+**Windows (PowerShell):**
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python main.py
+```
+
+**Linux / macOS (terminal):**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python main.py
+```
+
+No Linux, se o `venv` não existir, instale-o antes (Debian/Ubuntu: `sudo apt install python3-venv`).
+
+O passo a passo detalhado para Windows está logo abaixo.
+
+## Passo a passo no Windows (primeira vez)
 
 Abra o PowerShell na pasta principal do projeto — a pasta que contém `main.py` e `requirements.txt`.
 
@@ -82,7 +112,7 @@ O agiota cobra uma parcela todos os dias, e a dívida e a cobrança sobem 50% a 
 
 - **Barzinho (fase 1):** música 1, sem pressão da plateia. Cachê base R$ 280.
 - **Feira musical (fase 2):** música 2 e **energia da plateia**: errar notas esvazia a barra; se ela zerar, o show acaba sem cachê. Pede 1 peça de roupa. Cachê base R$ 520.
-- **Casa de shows (fase 2):** *Cidade em Pulso* (provisória, será trocada) com a mesma mecânica de plateia. Pede 3 peças de roupa. Cachê base R$ 850.
+- **Casa de shows (fase 2):** *Cidade em Pulso* (faixa original gerada por código) com a mesma mecânica de plateia. Pede 3 peças de roupa. Cachê base R$ 850.
 - **Cobrança não paga:** começa uma caçada. Na 1ª falta vem só o agiota; a cada nova falta vêm **mais 2 capangas**, cada um saindo de um canto diferente do mapa. Ninguém mira só onde você está: o agiota já corre um pouco à frente; metade dos capangas calcula onde vai te encontrar (interceptação) ou fecha o caminho bem lá na frente, e os outros cercam pelos lados. Eles se afastam uns dos outros para não andarem em bolo e desviam dos prédios com A\*. Só sair correndo em linha reta não basta. **Durante a caçada cada um larga armadilhas** pelo caminho (uma a cada ~2 s no Normal): elas caem girando, armam em meio segundo, ficam 10 s no chão e piscam antes de sumir. Pisar numa armada prende por **1 segundo** (a pé você para; de Fusca o pneu prende e o carro para na hora). Sobreviva até o tempo acabar.
 - **Derrota:** só se o agiota ou um capanga te pegar. Faltar a cobrança não encerra o jogo, mas a próxima caçada fica maior.
 - **Vitória (duas formas):**
@@ -145,6 +175,10 @@ Escolha no menu (laterais, `1`, `2`, `3` ou `Enter` na opção *Dificuldade*).
 | `I` | Abrir ou consultar o inventário rapidamente |
 | Setas e `Enter` | Navegar pelos menus; no ranking, `←/→` filtram por dificuldade e `↑/↓` mostram os detalhes de cada partida |
 
+### Modo de demonstração
+
+Para testar rapidamente as compras e os dois finais (por exemplo, ao gravar o vídeo), digite **`grana`** durante a exploração: o dinheiro vira R$ 999.999. Digite de novo para desligar e voltar ao valor anterior. O dinheiro do código **não conta** para o bônus de vitória.
+
 Durante a apresentação, `D`, `F`, `J` e `K` (padrão) correspondem às pistas da esquerda para a direita; dá para trocar as 4 teclas em *Ajustes > Teclas do ritmo*. Pressione cada tecla quando o círculo chegar ao receptor; pressione várias ao mesmo tempo para notas simultâneas e mantenha a tecla até o fim das notas longas. `Esc` abandona sem pagamento. Ao terminar a música, `Enter` fecha o resultado.
 
 Ao interagir com um palco (`E`) aparece uma ficha do local (faixa, duração, nível, cachê máximo e regra da fase) com duas opções: **Entrar no palco** (`Enter`/`E`/clique) ou **Cancelar** (`Esc`/clique). Se a música não puder ser carregada, a ficha mostra o motivo.
@@ -165,9 +199,9 @@ O jogo salva sozinho a cada dia, após cada apresentação e ao sair; o menu mos
 |---|---|---|
 | Barzinho | Música 1 | `assets/music/musica1.wav` + `musica1.json` |
 | Feira musical | Música 2 | `assets/music/musica2.wav` + `musica2.json` |
-| Casa de shows | Cidade em Pulso (provisória) | `assets/music/cidade_em_pulso.wav` + `.json` |
+| Casa de shows | Cidade em Pulso | `assets/music/cidade_em_pulso.wav` + `.json` |
 
-A música de cada local é definida no campo `song` de `VENUES` (em `game.py`). O motor aceita WAV ou MP3 de qualquer duração e confere se a duração do áudio bate com a do JSON. Prefira **WAV PCM de verdade** (se tiver um MP3, converta: `ffmpeg -i musica.mp3 musica.wav`): é o formato que qualquer instalação do pygame lê sem surpresas.
+A música de cada local é definida no campo `song` de `VENUES` (em `config.py`). O motor aceita WAV ou MP3 de qualquer duração e confere se a duração do áudio bate com a do JSON. Prefira **WAV PCM de verdade** (se tiver um MP3, converta: `ffmpeg -i musica.mp3 musica.wav`): é o formato que qualquer instalação do pygame lê sem surpresas.
 
 ### Sincronia das notas
 
@@ -205,10 +239,10 @@ Com `--ending 4`, os últimos 4 segundos viram encerramento (mais notas e notas 
 - Multiplicador por combo, bônus de fim de música e efeitos animados no show;
 - Moradores que passeiam pelos caminhos reais da cidade (também A\*) e funcionam como obstáculos;
 - Dinheiro, dívida e cobrança diária (+50% ao dia) paga por escolha (B), pontuação, perda de itens e dois finais de vitória (trem ou agiota derrubado);
-- Ciclo do dia: horários de funcionamento dos palcos, um show por local por dia, céu que escurece ao entardecer, lembretes e seta para casa à noite, bônus por dormir cedo e cansaço por virar a noite;
+- Ciclo do dia: horários de funcionamento dos palcos, cachê menor ao repetir o local no mesmo dia, céu que escurece ao entardecer, lembretes e seta para casa à noite, bônus por dormir cedo e cansaço por virar a noite;
 - HUD em cartões (relógio com linha do dia, dinheiro, próxima cobrança, progresso), mensagens coloridas por tipo e barra de atordoamento;
 - Loja com roupas, Fusca, passagem e revólver (tiros com projéteis que param nas paredes, agiota e capangas derrubáveis);
-- Menu (Continuar, Novo jogo, Dificuldade, Ranking, Como jogar, Sair), pausa, fim de jogo e ranking filtrável por dificuldade;
+- Menu (Continuar, Novo jogo, Dificuldade, Ranking, Como jogar, Ajustes, Sair), pausa, fim de jogo e ranking filtrável por dificuldade;
 - Ranking em SQLite com estatísticas da partida (final, shows, cachês, melhor precisão, maior combo, melhor bônus, cobranças pagas, fugas, armadilhas, capangas, tiros), recordes no topo, detalhes por partida e destaque da sua posição; tela final com os números da partida; salvamento de partida em JSON;
 - Registro de eventos em `logs/game.log` e de problemas em `logs/error.log`.
 
@@ -224,20 +258,16 @@ O personagem usa `assets/images/player.png`, um sprite sheet PNG com transparên
 
 A animação avança a cada 0,12 segundo enquanto o personagem se move. Parado, usa o primeiro quadro da direção atual. Ao substituir o desenho no Aseprite, mantenha o tamanho de cada célula e a ordem das linhas, ou ajuste as constantes no início de `player.py`.
 
-## Próximas etapas de desenvolvimento
-
-- Trocar *Cidade em Pulso* e as músicas provisórias pelas faixas oficiais (basta gerar o JSON com `tools/make_beatmap.py` e atualizar `song` em `VENUES`);
-- Os prédios que faltavam (casa de shows, barzinho, sua casa, loja e feira) foram desenhados por `tools/make_buildings.py` e já estão no mapa; para usar arte própria, substitua os PNGs em `assets/images/buildings/` mantendo o tamanho.
-- Trocar os moradores desenhados por código por sprites, se quiser.
-
-As posições dos pontos de entrada ficam na estrutura `ZONES`, no início de `game.py`.
-
 ## Arquivos importantes
 
 | Arquivo ou pasta | Função |
 |---|---|
 | `main.py` | Janela, loop principal e tratamento de erro de inicialização |
-| `game.py` | Estados do jogo, regras, interações, minigames e interface |
+| `game.py` | Classe `Game`: estados, eventos, menus, minigame de ritmo, ajustes, save e fim de jogo |
+| `game_city.py` | `CityMixin`: cidade, movimento, Fusca, assaltantes, loja, cobrança e virada do dia |
+| `game_chase.py` | `ChaseMixin`: caçada do agiota e capangas, armadilhas e revólver |
+| `game_view.py` | `ViewMixin`: desenho de todas as telas (HUD, menus, loja, ranking, ritmo) |
+| `config.py` | Constantes do jogo: dificuldades, itens, palcos e músicas (`VENUES`), pontos de entrada dos locais (`ZONES`), horários e textos de ajuda |
 | `rhythm.py` | Carregamento de beatmaps, julgamento, plateia e configurações do ritmo |
 | `player.py` / `npc.py` | Jogador, moradores, agiota, capangas e assaltantes |
 | `traps.py` | Armadilhas que o agiota e os capangas largam na caçada |
@@ -255,7 +285,7 @@ As posições dos pontos de entrada ficam na estrutura `ZONES`, no início de `g
 | `car.py` | O Fusca (dirigir, estacionar, grama) |
 | `tools/make_sfx.py` | Gerador dos efeitos e sons ambiente |
 | `tests/` | Testes automatizados (`python -m unittest discover -s tests`) |
-| `docs/relatorio_tecnico.md` | Rascunho do relatório: diagrama de classes, banco de dados, dificuldades |
+| `docs/` | Relatório técnico (`.md` e `.pdf`) e diagramas de classes |
 | `assets/` | Imagens, mapas (`.tmx`/`.tsx`) e músicas |
 
 ## Dados gerados pelo jogo
@@ -278,7 +308,6 @@ Os testes usam SDL "dummy" (sem janela), não mexem no ranking, nos ajustes nem 
 
 ## Observações
 
-- Os marcadores coloridos dos locais e as imagens dos prédios que faltam serão trocados pelos assets finais.
 - Todos os tilesets ficam dentro do projeto (`assets/`), sem depender de caminhos de outro computador; um teste automático confere isso.
 - Se a ativação do ambiente virtual for bloqueada pelo PowerShell, execute o seguinte comando apenas na janela atual do terminal e tente ativá-lo novamente:
 
@@ -286,3 +315,13 @@ Os testes usam SDL "dummy" (sem janela), não mexem no ranking, nos ajustes nem 
   Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
   .\.venv\Scripts\Activate.ps1
   ```
+
+## Créditos
+
+- **Programação, game design e mapa (Tiled):** Artur da Costa.
+- **Fonte Poppins:** The Poppins Project Authors (Indian Type Foundry), licença SIL Open Font License (`assets/fonts/OFL.txt`).
+- **Efeitos sonoros e sons ambiente:** sintetizados por `tools/make_sfx.py`.
+- **"Cidade em Pulso":** faixa original gerada por `tools/generate_demo.py`.
+- **Prédios da casa de shows, barzinho, casa do jogador, loja e feira:** gerados por `tools/make_buildings.py`.
+- **Música 1 e Música 2:** _preencher a origem/autor e a licença_.
+- **Personagem, casas e tiles:** _preencher (autoria própria ou fonte e licença)_.

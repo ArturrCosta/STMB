@@ -1,6 +1,3 @@
-import pygame
-
-
 class Camera:
 
     def __init__(self, width, height, world_width, world_height):
