@@ -79,7 +79,7 @@ class RecorderTests(unittest.TestCase):
         self.assertTrue(any(n.get("duration") for n in levels["4"]))
         counts = [len(levels[str(level)]) for level in range(5)]
         self.assertEqual(counts, sorted(counts))
-        data = {"title": "T", "audio": str(MUSIC / "cidade_em_pulso.wav"), "bpm": bpm, "offset": offset,
+        data = {"title": "T", "audio": str(MUSIC / "musica3.wav"), "bpm": bpm, "offset": offset,
                 "duration": 36.0, "levels": levels}
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder) / "gravada.json"
@@ -114,15 +114,15 @@ class BeatmapToolTests(unittest.TestCase):
         sys.path.insert(0, str(ROOT / "tools"))
         import make_beatmap
 
-        samples, duration = make_beatmap.load_audio(str(MUSIC / "cidade_em_pulso.wav"))
+        samples, duration = make_beatmap.load_audio(str(MUSIC / "musica3.wav"))
         analysis = make_beatmap.Analysis(samples, duration)
-        data = make_beatmap.build_beatmap(analysis, "Teste", "cidade_em_pulso.wav")
+        data = make_beatmap.build_beatmap(analysis, "Teste", "musica3.wav")
         self.assertAlmostEqual(analysis.bpm, 120, delta=1)
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder) / "teste.json"
             target.write_text(json.dumps(data), encoding="utf-8")
             # O áudio é procurado ao lado do JSON; copia a referência para a pasta de músicas.
-            data["audio"] = str(MUSIC / "cidade_em_pulso.wav")
+            data["audio"] = str(MUSIC / "musica3.wav")
             target.write_text(json.dumps(data), encoding="utf-8")
             for level in range(5):
                 self.assertTrue(load_beatmap(target, level)["notes"])

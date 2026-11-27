@@ -3,12 +3,12 @@
 | | |
 |---|---|
 | **Trabalho** | Desenvolvimento de um Jogo 2D com PyGame |
-| **Aluno** | Artur da Costa |
+| **Alunos** | Artur da Costa, Eduardo Machado Gil e Antônio Comin |
 | **Instituição** | IFRS – Campus Farroupilha |
 | **Disciplina** | Desenvolvimento de Software |
-| **Professor(a)** | _preencher_ |
+| **Professor** | Rafael Coelho |
 | **Repositório** | <https://github.com/ArturrCosta/STMB> |
-| **Vídeo demonstrativo** | _link a adicionar_ |
+| **Vídeo demonstrativo** | <https://drive.google.com/file/d/1yaw-gBxm1tcJ_j8YxQUikrCXig71T3Az/view?usp=sharing> |
 | **Data** | Novembro de 2026 |
 
 ---
@@ -40,7 +40,7 @@ O jogo mistura três gêneros: exploração com gerenciamento de recursos (dinhe
 |---|---|---|---|
 | 1 | Barzinho (Música 1) | nenhuma | Ritmo livre: errar só diminui o cachê |
 | 2 | Feira musical (Música 2) | 1 peça de roupa | **Energia da plateia**: erros esvaziam a barra; se ela zerar, a plateia vaia e o show acaba sem cachê |
-| 2 | Casa de shows (Cidade em Pulso) | 3 peças de roupa | Mesma regra da plateia, com música e nível mais difíceis e cachê maior |
+| 2 | Casa de shows (Música 3) | 3 peças de roupa | Mesma regra da plateia, com música e nível mais difíceis e cachê maior |
 
 Além dos palcos, a cidade tem desafios próprios. A partir das 22:00, **assaltantes** perseguem quem está a pé e levam 40% do dinheiro (com 50% de chance de levar também uma roupa). Precisão abaixo de 65% num show pode custar uma peça de roupa.
 
@@ -444,10 +444,11 @@ python main.py
 
 ## 14. Créditos
 
-- **Programação, game design e mapa (Tiled):** Artur da Costa.
+- **Programação, game design e mapa (Tiled):** Artur da Costa, Eduardo Machado Gil e Antônio Comin.
 - **Fonte Poppins:** The Poppins Project Authors (Indian Type Foundry), licença SIL Open Font License (`assets/fonts/OFL.txt`).
+- **Música 1 e Música 2:** Antônio Comin.
+- **Música 3:** faixa sintetizada por código em `tools/generate_demo.py`.
 - **Efeitos sonoros e sons ambiente:** sintetizados por `tools/make_sfx.py`.
-- **"Cidade em Pulso":** faixa original gerada por `tools/generate_demo.py`.
-- **Prédios da casa de shows, barzinho, casa do jogador, loja e feira:** gerados por `tools/make_buildings.py`.
-- **Música 1 e Música 2:** _preencher a origem/autor e a licença_.
-- **Personagem, casas e tiles:** _preencher (autoria própria ou fonte e licença)_.
+- **Casas, trem e texturas de grama e asfalto:** desenhados por Artur da Costa.
+- **Personagem (sprite sheet):** gerado com o ChatGPT (OpenAI).
+- **Casa de shows, barzinho, casa do jogador, loja, feira, Fusca e revólver:** desenhados por código (`tools/make_buildings.py`, `car.py` e `combat.py`), com auxílio do Claude (Anthropic).

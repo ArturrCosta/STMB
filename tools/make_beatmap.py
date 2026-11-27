@@ -12,7 +12,7 @@ O áudio pode ser WAV ou MP3 (o conteúdo é detectado, não a extensão). O scr
 3. coloca notas só onde a música realmente tem batida, quantizadas na grade de
    semicolcheias, e espalha-as pelas quatro pistas conforme a faixa de frequência;
 4. escreve cinco níveis de dificuldade (0 a 4) com a mesma estrutura de
-   `assets/music/cidade_em_pulso.json`.
+   `assets/music/musica3.json`.
 
 Dependência extra, usada só por esta ferramenta (não pelo jogo): numpy
 (`python -m pip install numpy`). Para decodificar MP3 usa o FFmpeg, se estiver instalado,
@@ -36,7 +36,7 @@ ANALYSIS_RATE = 22050
 N_FFT = 1024
 HOP = 128
 # Atraso sistemático (s) entre o instante real de um ataque e o pico do fluxo espectral,
-# calibrado com a faixa sintética "Cidade em Pulso" (início das batidas conhecido).
+# calibrado com a faixa sintética "Música 3" (início das batidas conhecido).
 ONSET_LAG = -0.0125
 BANDS = {"low": (30, 180), "mid": (180, 1500), "high": (1500, 8000)}
 CHORD_PAIRS = ((0, 2), (1, 3), (0, 3), (1, 2), (0, 1), (2, 3))

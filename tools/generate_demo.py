@@ -23,7 +23,7 @@ def tone(frequency, phase, duration):
 
 def generate_audio():
     OUT.mkdir(parents=True, exist_ok=True)
-    path = OUT / "cidade_em_pulso.wav"
+    path = OUT / "musica3.wav"
     with wave.open(str(path), "wb") as wav:
         wav.setnchannels(1)
         wav.setsampwidth(2)
@@ -94,9 +94,9 @@ def generate_maps():
             if level >= 4 and beat % 16 == 4:
                 add(t, (lane + 1) % 4, 0.5)
         levels[str(level)] = sorted(notes, key=lambda n: (n["time"], n["lane"]))
-    data = {"title": "Cidade em Pulso", "audio": "cidade_em_pulso.wav",
+    data = {"title": "Música 3", "audio": "musica3.wav",
             "bpm": BPM, "offset": 0, "duration": DURATION, "levels": levels}
-    (OUT / "cidade_em_pulso.json").write_text(
+    (OUT / "musica3.json").write_text(
         json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 

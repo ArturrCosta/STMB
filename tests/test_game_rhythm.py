@@ -89,12 +89,12 @@ class RhythmTests(GameTestCase):
         self.assertFalse(pygame.mixer.music.get_busy())
 
     def test_each_venue_plays_its_own_song(self):
-        expected = {"bar": "Música 1", "fair": "Música 2", "concert": "Cidade em Pulso"}
+        expected = {"bar": "Música 1", "fair": "Música 2", "concert": "Música 3"}
         for venue_id, song_title in expected.items():
             self.assertEqual(VENUES[venue_id]["song_title"], song_title)
         self.assertEqual(VENUES["bar"]["song"], "musica1.json")
         self.assertEqual(VENUES["fair"]["song"], "musica2.json")
-        self.assertEqual(VENUES["concert"]["song"], "cidade_em_pulso.json")
+        self.assertEqual(VENUES["concert"]["song"], "musica3.json")
         for venue_id in expected:
             self.game.active_venue = venue_id
             self.game._start_rhythm(venue_id)

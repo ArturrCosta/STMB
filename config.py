@@ -101,7 +101,7 @@ VENUES = {
              "blurb": "A feira está cheia e a plateia exigente. Vista-se bem!",
              "rule": "Fase 2 - a plateia perde energia quando você erra. Se zerar, acabou o show."},
     "concert": {"name": "Casa de shows", "reward": 850, "level": 2, "required": 3, "phase": 2,
-                "song": "cidade_em_pulso.json", "song_title": "Cidade em Pulso", "crowd": True, "hours": (19, 27),
+                "song": "musica3.json", "song_title": "Música 3", "crowd": True, "hours": (19, 27),
                 "blurb": "O palco principal da cidade: cachê alto, plateia implacável.",
                 "rule": "Fase 2 - a plateia perde energia quando você erra. Se zerar, acabou o show."},
 }

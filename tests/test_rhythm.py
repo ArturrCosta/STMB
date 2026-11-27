@@ -10,7 +10,7 @@ os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
 from rhythm import RhythmSession, judgment, load_beatmap, load_settings, next_bonus, reward_for, save_settings
 
 
-BEATMAP = Path(__file__).resolve().parents[1] / "assets/music/cidade_em_pulso.json"
+BEATMAP = Path(__file__).resolve().parents[1] / "assets/music/musica3.json"
 SETTINGS = {"approach": 2.0, "volume": 70, "sfx_volume": 70, "audio_offset": 0, "input_offset": 0,
             "lane_keys": ["d", "f", "j", "k"]}
 

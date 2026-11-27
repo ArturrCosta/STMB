@@ -4,9 +4,10 @@ Jogo 2D desenvolvido em **Python e Pygame** para o trabalho final da disciplina 
 
 O jogador explora uma cidade, toca em palcos num minigame de ritmo para ganhar dinheiro e precisa pagar a cobrança diária de um agiota. Quem não paga é caçado.
 
-- **Autor:** Artur da Costa
+- **Autores:** Artur da Costa, Eduardo Machado Gil e Antônio Comin
+- **Professor:** Rafael Coelho
 - **Relatório técnico:** [`docs/relatorio_tecnico.md`](docs/relatorio_tecnico.md) (também em [PDF](docs/relatorio_tecnico.pdf))
-- **Vídeo demonstrativo:** _link a adicionar_
+- **Vídeo demonstrativo:** [assistir no Google Drive](https://drive.google.com/file/d/1yaw-gBxm1tcJ_j8YxQUikrCXig71T3Az/view?usp=sharing)
 
 # Manual de execução
 
@@ -112,7 +113,7 @@ O agiota cobra uma parcela todos os dias, e a dívida e a cobrança sobem 50% a 
 
 - **Barzinho (fase 1):** música 1, sem pressão da plateia. Cachê base R$ 280.
 - **Feira musical (fase 2):** música 2 e **energia da plateia**: errar notas esvazia a barra; se ela zerar, o show acaba sem cachê. Pede 1 peça de roupa. Cachê base R$ 520.
-- **Casa de shows (fase 2):** *Cidade em Pulso* (faixa original gerada por código) com a mesma mecânica de plateia. Pede 3 peças de roupa. Cachê base R$ 850.
+- **Casa de shows (fase 2):** *Música 3* (faixa original gerada por código) com a mesma mecânica de plateia. Pede 3 peças de roupa. Cachê base R$ 850.
 - **Cobrança não paga:** começa uma caçada. Na 1ª falta vem só o agiota; a cada nova falta vêm **mais 2 capangas**, cada um saindo de um canto diferente do mapa. Ninguém mira só onde você está: o agiota já corre um pouco à frente; metade dos capangas calcula onde vai te encontrar (interceptação) ou fecha o caminho bem lá na frente, e os outros cercam pelos lados. Eles se afastam uns dos outros para não andarem em bolo e desviam dos prédios com A\*. Só sair correndo em linha reta não basta. **Durante a caçada cada um larga armadilhas** pelo caminho (uma a cada ~2 s no Normal): elas caem girando, armam em meio segundo, ficam 10 s no chão e piscam antes de sumir. Pisar numa armada prende por **1 segundo** (a pé você para; de Fusca o pneu prende e o carro para na hora). Sobreviva até o tempo acabar.
 - **Derrota:** só se o agiota ou um capanga te pegar. Faltar a cobrança não encerra o jogo, mas a próxima caçada fica maior.
 - **Vitória (duas formas):**
@@ -199,7 +200,7 @@ O jogo salva sozinho a cada dia, após cada apresentação e ao sair; o menu mos
 |---|---|---|
 | Barzinho | Música 1 | `assets/music/musica1.wav` + `musica1.json` |
 | Feira musical | Música 2 | `assets/music/musica2.wav` + `musica2.json` |
-| Casa de shows | Cidade em Pulso | `assets/music/cidade_em_pulso.wav` + `.json` |
+| Casa de shows | Música 3 | `assets/music/musica3.wav` + `.json` |
 
 A música de cada local é definida no campo `song` de `VENUES` (em `config.py`). O motor aceita WAV ou MP3 de qualquer duração e confere se a duração do áudio bate com a do JSON. Prefira **WAV PCM de verdade** (se tiver um MP3, converta: `ffmpeg -i musica.mp3 musica.wav`): é o formato que qualquer instalação do pygame lê sem surpresas.
 
@@ -318,10 +319,11 @@ Os testes usam SDL "dummy" (sem janela), não mexem no ranking, nos ajustes nem 
 
 ## Créditos
 
-- **Programação, game design e mapa (Tiled):** Artur da Costa.
+- **Programação, game design e mapa (Tiled):** Artur da Costa, Eduardo Machado Gil e Antônio Comin.
 - **Fonte Poppins:** The Poppins Project Authors (Indian Type Foundry), licença SIL Open Font License (`assets/fonts/OFL.txt`).
+- **Música 1 e Música 2:** Antônio Comin.
+- **Música 3:** faixa sintetizada por código em `tools/generate_demo.py`.
 - **Efeitos sonoros e sons ambiente:** sintetizados por `tools/make_sfx.py`.
-- **"Cidade em Pulso":** faixa original gerada por `tools/generate_demo.py`.
-- **Prédios da casa de shows, barzinho, casa do jogador, loja e feira:** gerados por `tools/make_buildings.py`.
-- **Música 1 e Música 2:** _preencher a origem/autor e a licença_.
-- **Personagem, casas e tiles:** _preencher (autoria própria ou fonte e licença)_.
+- **Casas, trem e texturas de grama e asfalto:** desenhados por Artur da Costa.
+- **Personagem (sprite sheet):** gerado com o ChatGPT (OpenAI).
+- **Casa de shows, barzinho, casa do jogador, loja, feira, Fusca e revólver:** desenhados por código (`tools/make_buildings.py`, `car.py` e `combat.py`), com auxílio do Claude (Anthropic).
